@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.caleb.litellm-usage",
+  "name": "LiteLLM Usage",
+  "version": "1.0.0",
+  "author": "caleb",
+  "license": "MIT",
+  "description": "LiteLLM gateway token usage and spend for today, this week, and this month.",
+  "kinds": ["service", "bar-widget"],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "LiteLLM Usage",
+    "description": "Daily, weekly, and monthly token usage and spend from a LiteLLM gateway.",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "refreshIntervalSec": 300
+    },
+    "schema": [
+      {
+        "key": "refreshIntervalSec",
+        "type": "integer",
+        "label": "Refresh interval (seconds)",
+        "min": 60,
+        "max": 3600,
+        "step": 60,
+        "defaultValue": 300,
+        "description": "How often to poll the gateway for new usage."
+      }
+    ]
+  }
+}
