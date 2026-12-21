@@ -95,7 +95,7 @@ Panel {
     onPressed: root.toggle()
   }
 
-  PopupCard {
+  KeyboardPanel {
     id: popup
     anchorItem: button
     owner: root

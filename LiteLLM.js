@@ -23,12 +23,12 @@ function sanitizeName(s) {
   return out.length > MAX_NAME_LEN ? out.substring(0, MAX_NAME_LEN) : out;
 }
 
-// ---- Dates (UTC; the gateway keys daily rows by UTC date) ----
+// ---- Dates (local calendar; the dashboard labels daily rows by local date) ----
 
 function isoDate(d) {
-  var m = d.getUTCMonth() + 1;
-  var day = d.getUTCDate();
-  return d.getUTCFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  var m = d.getMonth() + 1;
+  var day = d.getDate();
+  return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
 }
 
 function addDays(iso, n) {

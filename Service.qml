@@ -70,14 +70,12 @@ QtObject {
   }
 
   function persist() {
-    var json = JSON.stringify({
+    root._pendingJson = JSON.stringify({
       baseUrl: root.baseUrl,
       apiKey: root.apiKey,
       userId: root.userId,
       barLabel: root.barLabel
-    }, null, 2) + "\n"
-    saveBuf.text = json
-    saveBuf.finished = true
+    }) + "\n"
     saveProc.running = true
   }
 
@@ -160,14 +158,17 @@ QtObject {
       })
   }
 
-  property StubBuffer saveBuf: StubBuffer {}
+  property string _pendingJson: ""
 
   property Process saveProc: Process {
     command: ["sh", "-c",
-      "umask 077; mkdir -p \"$1\"; cat > \"$1/config.json.tmp\" && mv \"$1/config.json.tmp\" \"$1/config.json\"",
+      "umask 077; mkdir -p \"$1\"; IFS= read -r json; printf '%s\\n' \"$json\" > \"$1/config.json.tmp\" && mv \"$1/config.json.tmp\" \"$1/config.json\"",
       "sh", root.configDir]
-    closeOnStdinEnd: true
-    standardInput: root.saveBuf
+    stdinEnabled: true
+    onStarted: {
+      write(root._pendingJson)
+      root._pendingJson = ""
+    }
   }
 
   property FileView configFile: FileView {
